@@ -33,7 +33,7 @@ else
                     <td>@a.Pet?.Name</td>
                     <td>@a.Service?.Name</td>
                     <td>@a.Vet?.FullName</td>
-                    <td><span class="badge bg-secondary">@a.Status</span></td>
+                    <td><span class="@a.Status.BadgeClass()">@a.Status</span></td>
                     <td><a asp-action="Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Details</a></td>
                 </tr>
             }

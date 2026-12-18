@@ -8,6 +8,9 @@ public record ServiceDto(int Id, string Name, string? Description, int DurationM
 
 public record VetDto(int Id, string FullName, string? Title, List<string> Specialties, List<string> Services);
 
+/// <summary>A vet who is free for a given service on a given day, with their open time slots.</summary>
+public record VetAvailabilityDto(int VetId, string VetName, List<string> AvailableTimes);
+
 public record AppointmentDto(int Id, int PetId, string? PetName, int ServiceId, string? ServiceName,
     int VetId, string? VetName, DateTime Start, DateTime End, string Status,
     string? MemberNote, string? RejectionReason);

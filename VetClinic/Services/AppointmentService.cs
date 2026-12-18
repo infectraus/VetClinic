@@ -65,6 +65,24 @@ public class AppointmentService : IAppointmentService
         return result.OrderBy(s => s).ToList();
     }
 
+    public async Task<List<VetAvailabilityOption>> GetAvailableVetsForServiceAsync(int serviceId, DateOnly date)
+    {
+        var vets = await _db.Vets.AsNoTracking()
+            .Where(v => v.IsActive && v.Services.Any(s => s.Id == serviceId))
+            .OrderBy(v => v.FirstName).ThenBy(v => v.LastName)
+            .ToListAsync();
+
+        var options = new List<VetAvailabilityOption>();
+        foreach (var vet in vets)
+        {
+            var slots = await GetAvailableSlotsAsync(vet.Id, serviceId, date);
+            if (slots.Count > 0)
+                options.Add(new VetAvailabilityOption(vet.Id, vet.FullName, slots));
+        }
+
+        return options;
+    }
+
     public async Task<string?> GetConflictReasonAsync(int vetId, int serviceId, DateTime start, int? excludeAppointmentId = null)
     {
         if (start <= DateTime.Now)
@@ -273,6 +291,23 @@ public class AppointmentService : IAppointmentService
             .OrderBy(v => v.NextDoseDate)
             .ToListAsync();
     }
+
+    public async Task<List<Vaccination>> GetVaccinationHistoryAsync(string memberId, int? petId = null)
+    {
+        var query = _db.Vaccinations.Where(v => v.Pet!.OwnerId == memberId);
+        if (petId != null)
+            query = query.Where(v => v.PetId == petId);
+
+        return await query
+            .Include(v => v.Pet)
+            .AsNoTracking()
+            .OrderByDescending(v => v.DateGiven)
+            .ToListAsync();
+    }
+
+    public async Task<Pet?> FindMemberPetByNameAsync(string memberId, string petName) =>
+        await _db.Pets.AsNoTracking()
+            .FirstOrDefaultAsync(p => p.OwnerId == memberId && p.Name.ToLower() == petName.ToLower());
 
     public Task<List<Appointment>> GetMemberAppointmentsAsync(string memberId, AppointmentStatus? status = null) =>
         ListAsync(_db.Appointments.Where(a => a.Pet!.OwnerId == memberId), status);

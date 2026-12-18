@@ -68,7 +68,7 @@
                             <td>@a.StartTime.ToString("yyyy-MM-dd HH:mm")</td>
                             <td>@a.Service?.Name</td>
                             <td>@a.Vet?.FullName</td>
-                            <td><span class="badge bg-secondary">@a.Status</span></td>
+                            <td><span class="@a.Status.BadgeClass()">@a.Status</span></td>
                         </tr>
                     }
                 </tbody>

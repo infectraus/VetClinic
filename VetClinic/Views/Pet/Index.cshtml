@@ -18,10 +18,14 @@ else
         @foreach (var pet in Model)
         {
             <div class="col-md-4">
-                <div class="card h-100">
+                <div class="card card-hover h-100">
                     @if (!string.IsNullOrEmpty(pet.PhotoPath))
                     {
-                        <img src="@pet.PhotoPath" class="card-img-top" style="height:200px;object-fit:cover" alt="@pet.Name" />
+                        <img src="@pet.PhotoPath" class="card-img-top vc-pet-photo" alt="@pet.Name" />
+                    }
+                    else
+                    {
+                        <div class="vc-pet-photo d-flex align-items-center justify-content-center bg-light fs-1">🐾</div>
                     }
                     <div class="card-body">
                         <h5 class="card-title">@pet.Name</h5>

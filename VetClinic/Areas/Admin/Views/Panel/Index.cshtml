@@ -7,31 +7,31 @@
 
 <div class="row g-3 mb-4">
     <div class="col-md-3">
-        <div class="card text-bg-primary"><div class="card-body">
+        <div class="card vc-tile text-bg-primary"><div class="card-body">
             <h2>@Model.ServiceCount</h2><p class="mb-0">Services</p>
         </div></div>
     </div>
     <div class="col-md-3">
-        <div class="card text-bg-success"><div class="card-body">
+        <div class="card vc-tile text-bg-success"><div class="card-body">
             <h2>@Model.VetCount</h2><p class="mb-0">Vets</p>
         </div></div>
     </div>
     <div class="col-md-3">
-        <div class="card text-bg-warning"><div class="card-body">
+        <div class="card vc-tile text-bg-warning"><div class="card-body">
             <h2>@Model.PendingAppointmentCount</h2><p class="mb-0">Pending Appointments</p>
         </div></div>
     </div>
     <div class="col-md-3">
-        <div class="card text-bg-info"><div class="card-body">
+        <div class="card vc-tile text-bg-info"><div class="card-body">
             <h2>@Model.TodayAppointmentCount</h2><p class="mb-0">Today's Appointments</p>
         </div></div>
     </div>
 </div>
 
 <div class="list-group" style="max-width:400px">
-    <a asp-controller="Service" asp-action="Index" class="list-group-item list-group-item-action">Manage Services</a>
-    <a asp-controller="Vet" asp-action="Index" class="list-group-item list-group-item-action">Manage Vets</a>
-    <a asp-controller="Specialty" asp-action="Index" class="list-group-item list-group-item-action">Manage Specialties</a>
-    <a asp-controller="WorkingHours" asp-action="Index" class="list-group-item list-group-item-action">Manage Working Hours</a>
-    <a asp-area="" asp-controller="Appointment" asp-action="Manage" class="list-group-item list-group-item-action">Manage Appointments</a>
+    <a asp-controller="Service" asp-action="Index" class="list-group-item list-group-item-action">⚕️ Manage Services</a>
+    <a asp-controller="Vet" asp-action="Index" class="list-group-item list-group-item-action">🩺 Manage Vets</a>
+    <a asp-controller="Specialty" asp-action="Index" class="list-group-item list-group-item-action">🎓 Manage Specialties</a>
+    <a asp-controller="WorkingHours" asp-action="Index" class="list-group-item list-group-item-action">🕒 Manage Working Hours</a>
+    <a asp-area="" asp-controller="Appointment" asp-action="Manage" class="list-group-item list-group-item-action">📅 Manage Appointments</a>
 </div>
