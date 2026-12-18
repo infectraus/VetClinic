@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Notice";
+    int code = (int)(ViewData["Code"] ?? 0);
+    string message = (string)(ViewData["Message"] ?? string.Empty);
+}
+
+<div class="text-center py-5">
+    <h1 class="display-1">@code</h1>
+    <p class="fs-4">@message</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to Home</a>
+</div>

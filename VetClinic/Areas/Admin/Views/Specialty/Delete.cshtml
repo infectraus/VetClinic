@@ -1,0 +1,15 @@
+@model Specialty
+@{
+    ViewData["Title"] = "Delete Specialty";
+}
+
+<h1>Delete Specialty</h1>
+<p>Delete <strong>@Model.Name</strong>?</p>
+@if (Model.Vets.Count > 0)
+{
+    <div class="alert alert-warning">This specialty is assigned to @Model.Vets.Count vet(s) and cannot be deleted.</div>
+}
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-link">Cancel</a>
+</form>

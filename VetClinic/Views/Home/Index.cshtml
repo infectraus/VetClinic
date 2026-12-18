@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-4">
+        <h1 class="display-5 fw-bold">Welcome to VetClinic</h1>
+        <p class="col-md-8 fs-5">
+            Book appointments for your pets, keep track of their vaccination history and
+            let our vets take care of them. Register as a member to get started.
+        </p>
+        <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Register</a>
+        <a class="btn btn-outline-secondary btn-lg" asp-controller="Home" asp-action="About">Learn more</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">🐶 Manage Your Pets</h5>
+                <p class="card-text">Register your pets with their species, breed, date of birth and weight, and keep their vaccination history up to date.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">📅 Book Appointments</h5>
+                <p class="card-text">Pick a service and an available vet, choose a free time slot and request an appointment online.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">🤖 AI Assistant Ready</h5>
+                <p class="card-text">VetClinic ships with an MCP server so an AI assistant can check available slots and vaccination schedules for you.</p>
+            </div>
+        </div>
+    </div>
+</div>

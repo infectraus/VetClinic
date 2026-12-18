@@ -1,0 +1,47 @@
+@model List<VetClinic.Models.Vaccination>
+@{
+    ViewData["Title"] = "Vaccinations";
+    var pets = (Microsoft.AspNetCore.Mvc.Rendering.SelectList)ViewBag.Pets;
+}
+
+<h1>Vaccination Records</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="petId" class="form-select" asp-items="pets" onchange="this.form.submit()">
+            <option value="">All Pets</option>
+        </select>
+    </div>
+</form>
+
+<p>
+    <a asp-action="Create" asp-route-petId="@ViewBag.SelectedPetId" class="btn btn-primary">+ Add Vaccination</a>
+</p>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No vaccination records found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Pet</th><th>Vaccine</th><th>Date Given</th><th>Next Dose</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td>@v.Pet?.Name</td>
+                    <td>@v.VaccineName</td>
+                    <td>@v.DateGiven.ToString("yyyy-MM-dd")</td>
+                    <td>@(v.NextDoseDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

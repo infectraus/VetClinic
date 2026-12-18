@@ -1,0 +1,82 @@
+@model Vet
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<h1>@Model.FullName</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Title</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+    <dt class="col-sm-3">Phone</dt>
+    <dd class="col-sm-9">@(Model.Phone ?? "-")</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@(Model.Email ?? "-")</dd>
+    <dt class="col-sm-3">Specialties</dt>
+    <dd class="col-sm-9">@string.Join(", ", Model.Specialties.Select(s => s.Name))</dd>
+    <dt class="col-sm-3">Services</dt>
+    <dd class="col-sm-9">@string.Join(", ", Model.Services.Select(s => s.Name))</dd>
+    <dt class="col-sm-3">Login Account</dt>
+    <dd class="col-sm-9">@(Model.UserId != null ? "Linked" : "None")</dd>
+</dl>
+
+@if (Model.UserId == null)
+{
+    <h4>Create Login Account</h4>
+    <form asp-action="CreateAccount" method="post" class="row g-2 mb-4" style="max-width:600px">
+        <input type="hidden" name="vetId" value="@Model.Id" />
+        <div class="col-md-5">
+            <input type="email" name="email" class="form-control" placeholder="Email" required />
+        </div>
+        <div class="col-md-5">
+            <input type="text" name="password" class="form-control" placeholder="Password" required />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Create</button>
+        </div>
+    </form>
+}
+
+<h4>Weekly Availability</h4>
+<table class="table table-sm" style="max-width:600px">
+    <thead><tr><th>Day</th><th>Start</th><th>End</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var a in Model.Availabilities.OrderBy(a => a.Day).ThenBy(a => a.StartTime))
+        {
+            <tr>
+                <td>@a.Day</td>
+                <td>@a.StartTime.ToString("HH:mm")</td>
+                <td>@a.EndTime.ToString("HH:mm")</td>
+                <td>
+                    <form asp-action="RemoveAvailability" asp-route-id="@a.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h5>Add Availability</h5>
+<form asp-action="AddAvailability" method="post" class="row g-2" style="max-width:700px">
+    <input type="hidden" name="vetId" value="@Model.Id" />
+    <div class="col-md-3">
+        <select name="day" class="form-select">
+            @foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
+            {
+                <option value="@day">@day</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="time" name="startTime" class="form-control" required />
+    </div>
+    <div class="col-md-3">
+        <input type="time" name="endTime" class="form-control" required />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Add</button>
+    </div>
+</form>
+
+<p class="mt-4"><a asp-action="Index" class="btn btn-link">Back to Vets</a></p>

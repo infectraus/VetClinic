@@ -1,0 +1,47 @@
+@model VetClinic.ViewModels.ExaminationNoteFormViewModel
+@{
+    ViewData["Title"] = "Write Examination Note";
+    var appointment = (VetClinic.Models.Appointment)ViewBag.Appointment;
+}
+
+<h1>Examination Note</h1>
+<p class="text-muted">
+    Pet: <strong>@appointment.Pet?.Name</strong> &middot;
+    Service: <strong>@appointment.Service?.Name</strong> &middot;
+    Date: <strong>@appointment.StartTime.ToString("yyyy-MM-dd HH:mm")</strong>
+</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Write" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="AppointmentId" />
+            <div class="mb-3">
+                <label asp-for="Diagnosis" class="form-label"></label>
+                <textarea asp-for="Diagnosis" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Diagnosis" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Treatment" class="form-label"></label>
+                <textarea asp-for="Treatment" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Treatment" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Prescription" class="form-label"></label>
+                <textarea asp-for="Prescription" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="Prescription" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MeasuredWeight" class="form-label"></label>
+                <input asp-for="MeasuredWeight" class="form-control" />
+                <span asp-validation-for="MeasuredWeight" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-controller="Appointment" asp-action="Manage" class="btn btn-link">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

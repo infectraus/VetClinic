@@ -1,0 +1,59 @@
+@model List<VetClinic.Models.Appointment>
+@using VetClinic.Models
+@{
+    ViewData["Title"] = "Manage Appointments";
+}
+
+<h1>Manage Appointments</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="status" class="form-select" onchange="this.form.submit()" asp-items="Html.GetEnumSelectList<AppointmentStatus>()">
+            <option value="">All Statuses</option>
+        </select>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No appointments found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Date</th><th>Pet</th><th>Service</th><th>Vet</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.StartTime.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@a.Pet?.Name</td>
+                    <td>@a.Service?.Name</td>
+                    <td>@a.Vet?.FullName</td>
+                    <td><span class="badge bg-secondary">@a.Status</span></td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Details</a>
+                        @if (a.Status == AppointmentStatus.Pending)
+                        {
+                            <form asp-action="Approve" asp-route-id="@a.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                            </form>
+                        }
+                        @if (a.Status == AppointmentStatus.Approved)
+                        {
+                            <form asp-action="Complete" asp-route-id="@a.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Complete</button>
+                            </form>
+                        }
+                        @if (a.Status == AppointmentStatus.Completed)
+                        {
+                            <a asp-controller="ExaminationNote" asp-action="Write" asp-route-appointmentId="@a.Id" class="btn btn-sm btn-outline-info">Exam Note</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,36 @@
+@model List<VetClinic.Models.Pet>
+@{
+    ViewData["Title"] = "My Pets";
+}
+
+<h1>My Pets</h1>
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Add Pet</a>
+</p>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">You haven't added any pets yet.</p>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var pet in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100">
+                    @if (!string.IsNullOrEmpty(pet.PhotoPath))
+                    {
+                        <img src="@pet.PhotoPath" class="card-img-top" style="height:200px;object-fit:cover" alt="@pet.Name" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@pet.Name</h5>
+                        <p class="card-text text-muted">@pet.Species &middot; @pet.Age years old</p>
+                        <a asp-action="Details" asp-route-id="@pet.Id" class="btn btn-sm btn-outline-primary">Details</a>
+                        <a asp-action="Edit" asp-route-id="@pet.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

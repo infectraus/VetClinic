@@ -1,0 +1,78 @@
+@model VetClinic.Models.Pet
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+        {
+            <img src="@Model.PhotoPath" class="img-fluid rounded mb-3" alt="@Model.Name" />
+        }
+        <dl class="row">
+            <dt class="col-sm-4">Species</dt>
+            <dd class="col-sm-8">@Model.Species</dd>
+            <dt class="col-sm-4">Breed</dt>
+            <dd class="col-sm-8">@(Model.Breed ?? "-")</dd>
+            <dt class="col-sm-4">Gender</dt>
+            <dd class="col-sm-8">@Model.Gender</dd>
+            <dt class="col-sm-4">Date of Birth</dt>
+            <dd class="col-sm-8">@Model.DateOfBirth.ToString("yyyy-MM-dd") (@Model.Age years old)</dd>
+            <dt class="col-sm-4">Weight</dt>
+            <dd class="col-sm-8">@Model.Weight kg</dd>
+            <dt class="col-sm-4">Notes</dt>
+            <dd class="col-sm-8">@(Model.Notes ?? "-")</dd>
+        </dl>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Edit</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Delete</a>
+        <a asp-controller="Appointment" asp-action="Create" asp-route-petId="@Model.Id" class="btn btn-primary">Book Appointment</a>
+    </div>
+    <div class="col-md-8">
+        <h4>Vaccinations <a asp-controller="Vaccination" asp-action="Create" asp-route-petId="@Model.Id" class="btn btn-sm btn-outline-primary">+ Add</a></h4>
+        @if (Model.Vaccinations.Count == 0)
+        {
+            <p class="text-muted">No vaccination records yet.</p>
+        }
+        else
+        {
+            <table class="table table-sm">
+                <thead><tr><th>Vaccine</th><th>Date Given</th><th>Next Dose</th></tr></thead>
+                <tbody>
+                    @foreach (var v in Model.Vaccinations)
+                    {
+                        <tr>
+                            <td>@v.VaccineName</td>
+                            <td>@v.DateGiven.ToString("yyyy-MM-dd")</td>
+                            <td>@(v.NextDoseDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <h4 class="mt-4">Appointment History</h4>
+        @if (Model.Appointments.Count == 0)
+        {
+            <p class="text-muted">No appointments yet.</p>
+        }
+        else
+        {
+            <table class="table table-sm">
+                <thead><tr><th>Date</th><th>Service</th><th>Vet</th><th>Status</th></tr></thead>
+                <tbody>
+                    @foreach (var a in Model.Appointments.OrderByDescending(a => a.StartTime))
+                    {
+                        <tr>
+                            <td>@a.StartTime.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@a.Service?.Name</td>
+                            <td>@a.Vet?.FullName</td>
+                            <td><span class="badge bg-secondary">@a.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

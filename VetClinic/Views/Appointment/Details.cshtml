@@ -1,0 +1,56 @@
+@model VetClinic.Models.Appointment
+@using VetClinic.Models
+@{
+    ViewData["Title"] = "Appointment Details";
+}
+
+<h1>Appointment Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Pet</dt>
+    <dd class="col-sm-9">@Model.Pet?.Name</dd>
+    <dt class="col-sm-3">Service</dt>
+    <dd class="col-sm-9">@Model.Service?.Name</dd>
+    <dt class="col-sm-3">Vet</dt>
+    <dd class="col-sm-9">@Model.Vet?.FullName</dd>
+    <dt class="col-sm-3">Start</dt>
+    <dd class="col-sm-9">@Model.StartTime.ToString("yyyy-MM-dd HH:mm")</dd>
+    <dt class="col-sm-3">End</dt>
+    <dd class="col-sm-9">@Model.EndTime.ToString("yyyy-MM-dd HH:mm")</dd>
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9"><span class="badge bg-secondary">@Model.Status</span></dd>
+    @if (!string.IsNullOrEmpty(Model.MemberNote))
+    {
+        <dt class="col-sm-3">Note</dt>
+        <dd class="col-sm-9">@Model.MemberNote</dd>
+    }
+    @if (!string.IsNullOrEmpty(Model.RejectionReason))
+    {
+        <dt class="col-sm-3">Rejection Reason</dt>
+        <dd class="col-sm-9">@Model.RejectionReason</dd>
+    }
+</dl>
+
+@if (User.IsInRole(VetClinic.Data.Roles.Member) && Model.Status is AppointmentStatus.Pending or AppointmentStatus.Approved)
+{
+    <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Cancel this appointment?');">
+        <button type="submit" class="btn btn-outline-danger">Cancel Appointment</button>
+    </form>
+}
+
+@if (Model.ExaminationNote != null)
+{
+    <h4 class="mt-4">Examination Note</h4>
+    <dl class="row">
+        <dt class="col-sm-3">Diagnosis</dt>
+        <dd class="col-sm-9">@Model.ExaminationNote.Diagnosis</dd>
+        <dt class="col-sm-3">Treatment</dt>
+        <dd class="col-sm-9">@(Model.ExaminationNote.Treatment ?? "-")</dd>
+        <dt class="col-sm-3">Prescription</dt>
+        <dd class="col-sm-9">@(Model.ExaminationNote.Prescription ?? "-")</dd>
+        <dt class="col-sm-3">Measured Weight</dt>
+        <dd class="col-sm-9">@(Model.ExaminationNote.MeasuredWeight?.ToString() ?? "-") kg</dd>
+    </dl>
+}
+
+<p class="mt-3"><a asp-action="Index" class="btn btn-link">Back</a></p>

@@ -1,0 +1,12 @@
+@model VetClinic.Models.Vaccination
+@{
+    ViewData["Title"] = "Delete Vaccination";
+}
+
+<h1>Delete Vaccination Record</h1>
+<p>Delete the <strong>@Model.VaccineName</strong> record for <strong>@Model.Pet?.Name</strong>?</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-link">Cancel</a>
+</form>

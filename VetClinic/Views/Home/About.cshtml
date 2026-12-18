@@ -1,0 +1,35 @@
+@model List<VetClinic.Models.WorkingHours>
+@{
+    ViewData["Title"] = "About";
+}
+
+<h1>About the Clinic</h1>
+<p>VetClinic is a full-service veterinary clinic offering checkups, vaccinations, dental care, blood tests and surgical procedures.</p>
+
+<h2>Working Hours</h2>
+<table class="table table-striped" style="max-width:500px">
+    <thead>
+        <tr>
+            <th>Day</th>
+            <th>Hours</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td>@h.Day</td>
+                <td>
+                    @if (h.IsClosed)
+                    {
+                        <span class="text-muted">Closed</span>
+                    }
+                    else
+                    {
+                        @($"{h.OpenTime:HH:mm} - {h.CloseTime:HH:mm}")
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

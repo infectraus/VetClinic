@@ -1,0 +1,40 @@
+@model List<WorkingHours>
+@{
+    ViewData["Title"] = "Working Hours";
+}
+
+<h1>Working Hours</h1>
+
+@foreach (var h in Model)
+{
+    <form id="form-@h.Id" asp-action="Update" method="post">
+        <input type="hidden" name="id" value="@h.Id" />
+    </form>
+}
+
+<table class="table table-striped" style="max-width:700px">
+    <thead>
+        <tr><th>Day</th><th>Opens At</th><th>Closes At</th><th>Closed?</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td class="align-middle">@h.Day</td>
+                <td><input type="time" form="form-@h.Id" name="openTime" value="@h.OpenTime.ToString("HH:mm")" class="form-control form-control-sm" /></td>
+                <td><input type="time" form="form-@h.Id" name="closeTime" value="@h.CloseTime.ToString("HH:mm")" class="form-control form-control-sm" /></td>
+                <td class="align-middle text-center">
+                    @if (h.IsClosed)
+                    {
+                        <input type="checkbox" form="form-@h.Id" name="isClosed" value="true" class="form-check-input" checked />
+                    }
+                    else
+                    {
+                        <input type="checkbox" form="form-@h.Id" name="isClosed" value="true" class="form-check-input" />
+                    }
+                </td>
+                <td><button type="submit" form="form-@h.Id" class="btn btn-sm btn-primary">Save</button></td>
+            </tr>
+        }
+    </tbody>
+</table>

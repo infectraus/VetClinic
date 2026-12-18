@@ -1,0 +1,62 @@
+@model VetClinic.ViewModels.CreateAppointmentViewModel
+@{
+    ViewData["Title"] = "Book Appointment";
+    var pets = (Microsoft.AspNetCore.Mvc.Rendering.SelectList)ViewBag.Pets;
+    var services = (Microsoft.AspNetCore.Mvc.Rendering.SelectList)ViewBag.Services;
+    var vets = (Microsoft.AspNetCore.Mvc.Rendering.SelectList)ViewBag.Vets;
+}
+
+<h1>Book Appointment</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post" id="appointment-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="PetId" class="form-label"></label>
+                <select asp-for="PetId" asp-items="pets" class="form-select">
+                    <option value="">-- Select a pet --</option>
+                </select>
+                <span asp-validation-for="PetId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ServiceId" class="form-label"></label>
+                <select asp-for="ServiceId" asp-items="services" id="ServiceId" class="form-select">
+                    <option value="">-- Select a service --</option>
+                </select>
+                <span asp-validation-for="ServiceId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="VetId" class="form-label"></label>
+                <select asp-for="VetId" asp-items="vets" id="VetId" class="form-select">
+                    <option value="">-- Select a vet --</option>
+                </select>
+                <span asp-validation-for="VetId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Date" class="form-label"></label>
+                <input asp-for="Date" id="Date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Time" class="form-label"></label>
+                <select asp-for="Time" id="Time" class="form-select">
+                    <option value="">-- Select a service, vet and date first --</option>
+                </select>
+                <span asp-validation-for="Time" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MemberNote" class="form-label"></label>
+                <textarea asp-for="MemberNote" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="MemberNote" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Request Appointment</button>
+            <a asp-action="Index" class="btn btn-link">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script src="~/js/appointment.js" asp-append-version="true"></script>
+}
